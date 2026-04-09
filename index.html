@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Text Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>PDF Text Editor</h1>
+      <div class="toolbar">
+        <button id="btn-upload" class="btn btn-primary">Open PDF</button>
+        <input type="file" id="file-input" accept=".pdf" hidden>
+        <div class="page-controls" id="page-controls" style="display:none">
+          <button id="btn-prev" class="btn" disabled>&larr; Prev</button>
+          <span id="page-info">Page 1 / 1</span>
+          <button id="btn-next" class="btn">Next &rarr;</button>
+        </div>
+        <div class="zoom-controls" id="zoom-controls" style="display:none">
+          <button id="btn-zoom-out" class="btn">−</button>
+          <span id="zoom-level">100%</span>
+          <button id="btn-zoom-in" class="btn">+</button>
+        </div>
+        <button id="btn-save" class="btn btn-success" style="display:none">Save PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-content">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <polyline points="9 15 12 12 15 15"/>
+          </svg>
+          <p>Drag & drop a PDF here or click <strong>Open PDF</strong></p>
+        </div>
+      </div>
+
+      <div id="editor-container" class="editor-container" style="display:none">
+        <div id="canvas-wrapper" class="canvas-wrapper">
+          <canvas id="pdf-canvas"></canvas>
+          <div id="text-layer" class="text-layer"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="edit-modal" class="modal" style="display:none">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h3>Edit Text</h3>
+        <div class="modal-body">
+          <label for="edit-original">Original text:</label>
+          <div id="edit-original" class="original-text"></div>
+          <label for="edit-input">New text:</label>
+          <textarea id="edit-input" rows="4"></textarea>
+          <div class="font-controls">
+            <label>
+              Font size:
+              <input type="number" id="edit-font-size" min="4" max="72" value="12" step="0.5">
+            </label>
+            <label>
+              Color:
+              <input type="color" id="edit-color" value="#000000">
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-edit" class="btn">Cancel</button>
+          <button id="btn-apply-edit" class="btn btn-primary">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
